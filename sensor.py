@@ -52,6 +52,7 @@ async def async_setup_entry(
                 name="Positive Active Energy Total",
                 unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
                 device_class=SensorDeviceClass.ENERGY,
+                state_class=SensorStateClass.TOTAL_INCREASING,
                 identifier="Positive_Active_Energy_Total",
             ),
             ObisD0Entity(
@@ -59,6 +60,7 @@ async def async_setup_entry(
                 name="Negative Active Energy Total",
                 unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
                 device_class=SensorDeviceClass.ENERGY,
+                state_class=SensorStateClass.TOTAL_INCREASING,
                 identifier="Negative_Active_Energy_Total",
             ),
             ObisD0Entity(
@@ -66,6 +68,7 @@ async def async_setup_entry(
                 name="Sum Active Instantaneous Power",
                 unit_of_measurement=UnitOfPower.WATT,
                 device_class=SensorDeviceClass.POWER,
+                state_class=SensorStateClass.MEASUREMENT,
                 identifier="Sum_Active_Instantaneous_Power",
             )
         ]
@@ -210,6 +213,7 @@ class ObisD0Entity(CoordinatorEntity, SensorEntity):
         name: str,
         unit_of_measurement,
         device_class: SensorDeviceClass,
+        state_class: SensorStateClass,
         identifier: str,
     ) -> None:
         """Pass coordinator to CoordinatorEntity."""
@@ -217,6 +221,7 @@ class ObisD0Entity(CoordinatorEntity, SensorEntity):
         self._attr_name = name
         self._attr_native_unit_of_measurement = unit_of_measurement
         self._attr_device_class = device_class
+        self._attr_state_class = state_class
         self._identifier = identifier
         
         self._acc_value = 0.0
